@@ -22,7 +22,7 @@ This repository runs as a single self-contained Node.js process with zero extern
 ```mermaid
 flowchart LR
     UI["React 19 + Vite UI\n(Curved SVG Seat Map)"] -->|"REST + Idempotency-Key"| API["Express 5 API"]
-    UI <--|"SSE Live Seat Deltas"| BUS["In-Process Event Bus"]
+    UI <-->|"SSE Live Seat Deltas"| BUS["In-Process Event Bus"]
     API --> SVC["BookingService\n(ACID State Machine)"]
     REAPER["1s Background Reaper\n(Partial Expiry Index)"] --> SVC
     SVC -->|"BEGIN IMMEDIATE"| DB[("SQLite (WAL + FULL)\nsold_seats PRIMARY KEY")]
